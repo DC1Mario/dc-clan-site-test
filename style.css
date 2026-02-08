@@ -1,0 +1,235 @@
+  /* Basic body */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    color: #333;
+    /* overflow: hidden; /* prevent body scroll */
+  }
+
+  header {
+    background-color: #eee;
+    text-align: center;
+    padding: 1em 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  header h1 { font-size: 1.8em; margin: 0.2em 0; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #ddd;
+    padding: 0.5em;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1em;
+  }
+
+  nav li { position: relative; }
+  nav a { text-decoration: none; color: #0044cc; font-weight: bold; padding: 10px 15px; display: block; }
+  nav li:hover > a { background-color: #ccc; }
+
+  /* Dropdown styles */
+  nav ul ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #f1f1f1;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    z-index: 1;
+    flex-direction: column;
+    gap: 0;
+  }
+  nav ul li:hover > ul { display: flex; }
+  nav ul ul li a { color: #000; padding: 10px; }
+  nav ul ul li a:hover { background-color: #ddd; }
+
+  /* Pages */
+  .page {
+  min-height: 100vh; /* full viewport height */
+  padding: 2em 1em 1em 1em;
+  background: white;
+  box-sizing: border-box;
+  display: none; /* hide inactive pages */
+}
+
+.page.active {
+  display: block;
+}
+
+  section { margin-bottom: 1.25em; }
+
+  h3 { color: #cc0000; }
+  .contact h3 { color: #ffff00; background-color: #333; padding: 0.5em; }
+
+  footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #777;
+    padding: 1em 0;
+    background: #eee;
+  }
+
+/* === FOOTER === */
+footer {
+  background: linear-gradient(90deg, #206bbf 0%, #1998e1 100%);
+  color: #000;
+  padding: 25px 15px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  border-top: 3px solid #0d58a6;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* --- LEFT SECTION --- */
+.footer-left {
+  flex: 1 1 260px;
+  text-align: center;
+}
+
+.footer-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 6px;
+  justify-content: center;
+}
+
+.footer-buttons .btn {
+  display: block;
+  padding: 8px 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 3px;
+  text-align: center;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn.green { background-color: #00b97c; }
+.btn.orange { background-color: #ff7f27; }
+.btn.purple { background-color: #5e31d1; }
+.btn.pink { background-color: #a03fcf; }
+.btn.red { background-color: #c61919; }
+.btn.black { background-color: #111; }
+.btn.olive { background-color: #6d7b50; }
+
+.footer-left .copyright {
+  color: #000;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+/* --- CENTER SECTION --- */
+.footer-center {
+  flex: 1 1 220px;
+  text-align: center;
+  color: #000;
+}
+
+.crown-logo {
+  font-size: 0.9em;
+  letter-spacing: 0.25em;
+  color: #000;
+  font-weight: bold;
+  line-height: 1.1em;
+}
+
+.crown-logo .crown-top,
+.crown-logo .crown-bottom {
+  font-size: 0.75em;
+}
+
+.crown-logo .crown {
+  font-size: 1.8em;
+  margin: 3px 0;
+}
+
+.buno-title {
+  margin: 4px 0;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #000;
+}
+
+.visit-counter {
+  display: inline-flex;
+  margin-top: 5px;
+}
+
+.visit-counter span {
+  display: inline-block;
+  background-color: white;
+  color: #0043d2;
+  font-weight: bold;
+  font-size: 1.2em;
+  border: 1px solid #0043d2;
+  padding: 5px 8px;
+  margin: 0 2px;
+  border-radius: 2px;
+}
+
+.visits {
+  margin-top: 5px;
+  font-size: 0.85em;
+  color: #000;
+}
+
+/* --- RIGHT SECTION --- */
+.footer-right {
+  flex: 1 1 260px;
+  text-align: center;
+}
+
+.footer-info {
+  font-size: 0.85em;
+  line-height: 1.4em;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.social-icons img {
+  width: 30px;
+  height: 30px;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+.contact-icon img {
+  width: 42px;
+  margin-top: 10px;
+}
+.contact-icon p {
+  margin: 3px 0 0 0;
+  font-size: 0.8em;
+  color: #000;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 800px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
